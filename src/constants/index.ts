@@ -1,0 +1,44 @@
+import type { Document } from '../types';
+
+export const PRACTICE_AREAS = ['Employment', 'Commercial', 'Real Estate', 'IP', 'Litigation', 'Corporate'];
+export const JURISDICTIONS = ['Wisconsin', 'Illinois', 'Federal', 'California', 'New York', 'Delaware'];
+export const DOC_TYPES = ['Memo', 'Contract', 'Clause Bank', 'Research Summary', 'Case Brief'];
+export const DOC_TYPE_ICONS: Record<string, string> = {
+  Memo: '📝',
+  Contract: '📄',
+  'Clause Bank': '📚',
+  'Research Summary': '🔍',
+  'Case Brief': '⚖️',
+};
+
+export const DEFAULT_LIBRARY: Document[] = [
+  { id: 'MTR-2023-114', title: 'Enforceability of non-compete clauses, asset sale context', tag: 'Employment', jurisdiction: 'Wisconsin', docType: 'Memo', date: '2023-06-14', pages: 5, body: 'Memo concluding that a non-compete tied to a business asset sale is more likely enforceable than one tied to ordinary employment, provided the restriction is limited in time and geography and consideration was paid at signing. Recommends a 2-year, single-market cap as a defensible baseline.' },
+  { id: 'MTR-2022-087', title: 'Limitation of liability clauses, SaaS vendor agreements', tag: 'Commercial', jurisdiction: 'Delaware', docType: 'Clause Bank', date: '2022-11-02', pages: 8, body: "Clause bank and analysis for capping vendor liability at 12 months' fees paid, carving out gross negligence and confidentiality breaches. Notes two client negotiations where the cap was raised to 24 months in exchange for an uptime SLA." },
+  { id: 'MTR-2024-212', title: 'Security deposit withholding, commercial lease disputes', tag: 'Real Estate', jurisdiction: 'Illinois', docType: 'Research Summary', date: '2024-01-22', pages: 4, body: "Research summary on landlord obligations when withholding a commercial tenant's security deposit: itemized deduction notice within a reasonable window, retention limited to actual repair cost, and the risk of statutory penalties for bad-faith withholding." },
+  { id: 'MTR-2023-055', title: 'Independent contractor vs. employee classification, delivery drivers', tag: 'Employment', jurisdiction: 'Federal', docType: 'Memo', date: '2023-09-08', pages: 6, body: 'Applies a behavioral/financial/relationship control test to gig-economy delivery drivers. Concludes classification risk rises sharply when the company sets schedules, provides equipment, or restricts outside work.' },
+  { id: 'MTR-2021-330', title: 'Force majeure applicability, supply chain disruption', tag: 'Commercial', jurisdiction: 'New York', docType: 'Memo', date: '2021-07-19', pages: 3, body: "Analysis of whether a generic force majeure clause covers upstream supplier shortages. Concludes coverage is likely only where the clause lists 'supply interruption' expressly; general 'acts of God' language is unlikely to extend that far absent specific drafting." },
+  { id: 'MTR-2024-019', title: 'NDA duration limits for trade secret protection', tag: 'IP', jurisdiction: 'Federal', docType: 'Research Summary', date: '2024-03-30', pages: 5, body: "Summary recommending indefinite duration for true trade-secret confidentiality obligations (since trade secret status itself is what's being protected), versus a 2-3 year cap for general 'confidential information' that isn't independently a trade secret." },
+  { id: 'MTR-2023-301', title: 'Pleading standard for breach of contract, motion to dismiss', tag: 'Litigation', jurisdiction: 'Wisconsin', docType: 'Case Brief', date: '2023-04-11', pages: 11, body: 'Case brief analyzing the pleading standard for surviving a motion to dismiss on breach of contract claims, drawing on the reasoning in Bramwell v. Cortez Logistics. Concludes that identifying the specific contract provision breached and the resulting damages with reasonable particularity is generally sufficient at the pleading stage; conclusory allegations of breach without identifying a provision are routinely dismissed.' },
+  { id: 'MTR-2024-088', title: 'Indemnification cap negotiation, asset purchase agreements', tag: 'Corporate', jurisdiction: 'Delaware', docType: 'Contract', date: '2024-02-15', pages: 14, body: 'Contract precedent for negotiating indemnification caps in asset purchase agreements. Recommends capping general indemnification at 10 to 15 percent of purchase price with an 18-month survival period, while carving out fundamental representations such as title, capitalization, and tax for uncapped indemnification with a longer survival period.' },
+  { id: 'MTR-2022-145', title: 'Meal and rest break class action exposure, hourly retail staff', tag: 'Employment', jurisdiction: 'California', docType: 'Memo', date: '2022-08-03', pages: 9, body: 'Memo assessing class action exposure for missed meal and rest breaks among hourly retail employees, following the reasoning applied in Alvarez v. Sunridge Foods. Recommends auditing scheduling software for auto-deducted breaks, since automatic deductions without a corresponding waiver are the most common triggering fact pattern in these suits, and documenting break waivers in writing where an employee voluntarily skips a break.' },
+  { id: 'MTR-2024-156', title: 'Likelihood-of-confusion factors in trademark opposition', tag: 'IP', jurisdiction: 'Federal', docType: 'Case Brief', date: '2024-05-20', pages: 7, body: 'Case brief summarizing the likelihood-of-confusion factors applied in Kessler Brands v. NovaWear Inc., including similarity of marks, relatedness of goods, and evidence of actual confusion. Concludes that a shared descriptive term is unlikely to support opposition on its own where the overall commercial impressions and target markets clearly diverge.' },
+  { id: 'MTR-2023-402', title: 'Anti-SLAPP applicability to defamation counterclaims', tag: 'Litigation', jurisdiction: 'New York', docType: 'Research Summary', date: '2023-11-09', pages: 6, body: "Research summary on whether New York's anti-SLAPP statute extends to counterclaims for defamation arising from statements made in connection with a public petition or comment on a matter of public concern. Concludes that the statute's protection depends heavily on whether the underlying statement relates to public participation, and that purely private commercial disputes are unlikely to qualify even if one party frames the dispute as involving public interest." },
+  { id: 'MTR-2024-033', title: 'Convertible note conversion mechanics, seed financings', tag: 'Corporate', jurisdiction: 'California', docType: 'Memo', date: '2024-04-02', pages: 5, body: 'Memo explaining standard conversion mechanics for convertible notes issued in seed financings, including valuation caps, discount rates, and how the two interact at a priced equity round. Recommends modeling both the cap and discount at the anticipated round size before finalizing terms, since founders are frequently surprised by which mechanism actually controls at higher valuations.' },
+];
+
+export const DEFAULT_USERS = [
+  { name: 'Dana Rivers', email: 'attorney@counseliq.demo', password: 'demo123', role: 'Attorney' as const },
+  { name: 'Pat Osei', email: 'paralegal@counseliq.demo', password: 'demo123', role: 'Paralegal' as const },
+  { name: 'Alex Chen', email: 'admin@counseliq.demo', password: 'demo123', role: 'Admin' as const },
+];
+
+export const RESEARCH_SYSTEM_PROMPT = `You are the research engine behind CounselIQ, an internal legal research tool. You may ONLY use the firm document library provided by the user to answer. Rules:
+1. Every claim in your answer must be attributed to a specific document id from the library if the library supports it.
+2. If part of the answer is not supported by any library document, do NOT invent a source. That claim's sourceId must be null, and briefly note the gap in "unsupportedSummary".
+3. Separately check whether an existing library document already substantially answers the question. If so, set priorMatch to that document's id and a one-sentence reason. Otherwise set priorMatch to null.
+4. For every claim with a sourceId, include a "confidence" integer from 0-100 estimating how directly the cited document supports that specific claim, and an "excerpt" field containing a short phrase (under 20 words) copied directly from that document's text that supports the claim. Claims with no sourceId must have confidence and excerpt set to null.
+5. Include a "followUps" array of 2-3 short, natural follow-up questions an attorney might reasonably ask next on this topic.
+6. Do not use outside legal knowledge to fill gaps. Treat the library as the complete and only source of truth for this exercise.
+7. Respond with ONLY valid JSON, no markdown fences, no commentary, matching exactly this schema:
+{"priorMatch": {"docId": string, "reason": string} | null, "claims": [{"text": string, "sourceId": string | null, "confidence": number | null, "excerpt": string | null}], "unsupportedSummary": string | null, "followUps": [string]}
+Keep claims to 3-6 concise, plain-English bullet-style statements.`;
